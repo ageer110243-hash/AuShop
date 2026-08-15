@@ -20,6 +20,7 @@ import AuthModal from "./components/auth/AuthModal";
 import ScrollTop from "./components/layout/ScrollTop";
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/pages/Dashboard";
+import AdminUsers from "./admin/pages/Users";
 import AdminProducts from "./admin/pages/Products";
 import AdminCategories from "./admin/pages/Categories";
 import AdminOrders from "./admin/pages/Orders";
@@ -56,6 +57,7 @@ export default function App() {
                 {/* Admin panel — its own layout (sidebar), no storefront Navbar/Footer */}
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboard />} />
+                  <Route path="users" element={<AdminUsers />} />
                   <Route path="products" element={<AdminProducts />} />
                   <Route path="categories" element={<AdminCategories />} />
                   <Route path="orders" element={<AdminOrders />} />

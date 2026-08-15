@@ -7,12 +7,14 @@
 require("dotenv").config();
 const app = require("./app");
 const { testConnection } = require("./config/database");
+const { verifyMailer } = require("./utils/mailer");
 
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
     await testConnection();
+    await verifyMailer(); // logs a clear ✅/❌ so a broken SMTP setup is obvious right away
 
     app.listen(PORT, () => {
       console.log(`🚀 AU.SHOP API running on http://localhost:${PORT}`);

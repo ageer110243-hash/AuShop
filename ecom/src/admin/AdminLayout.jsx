@@ -3,12 +3,13 @@ import { NavLink, Outlet, Link } from "react-router-dom";
 import {
   FaTachometerAlt, FaBoxOpen, FaThLarge, FaClipboardList, FaUsers,
   FaChartLine, FaCog, FaBars, FaTimes, FaExternalLinkAlt, FaLock, FaStar,
-  FaEnvelope,
+  FaEnvelope, FaUserShield,
 } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/admin", label: "Dashboard", icon: FaTachometerAlt, end: true },
+  { to: "/admin/users", label: "Users & Admins", icon: FaUserShield },
   { to: "/admin/products", label: "Products", icon: FaBoxOpen },
   { to: "/admin/categories", label: "Categories", icon: FaThLarge },
   { to: "/admin/orders", label: "Orders", icon: FaClipboardList },

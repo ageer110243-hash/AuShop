@@ -169,7 +169,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE TABLE IF NOT EXISTS admin_settings (
   id                 INT PRIMARY KEY DEFAULT 1,
   store_name         VARCHAR(150) NOT NULL DEFAULT 'AU.SHOP',
-  support_email      VARCHAR(150) NOT NULL DEFAULT 'support@aushop.com',
+  support_email      VARCHAR(150) NOT NULL DEFAULT 'ageer110243@gmail.com',
   currency           VARCHAR(10)  NOT NULL DEFAULT 'USD',
   store_description  TEXT NULL,
   profile_full_name  VARCHAR(100) NOT NULL DEFAULT 'Admin',

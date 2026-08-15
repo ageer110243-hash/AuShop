@@ -1,6 +1,29 @@
 const orderModel = require("../models/order.model");
 const productModel = require("../models/product.model");
+const userModel = require("../models/user.model");
 const AppError = require("../utils/AppError");
+const { isEmailConfigured, sendOrderStatusEmail } = require("../utils/mailer");
+
+// Sends the status email for an order, but never lets an email failure
+// break the order flow itself — if SMTP isn't configured or the send
+// fails, we just log it and move on.
+async function notifyOrderStatus(order, status) {
+  if (!isEmailConfigured()) return;
+  try {
+    const customer = await userModel.findById(order.user_id);
+    if (!customer?.email) return;
+    await sendOrderStatusEmail({
+      to: customer.email,
+      name: customer.name,
+      orderId: order.id,
+      status,
+      totalAmount: order.total_amount,
+      items: order.items,
+    });
+  } catch (err) {
+    console.error(`Could not send "${status}" email for order #${order.id}:`, err.message);
+  }
+}
 
 // Looks up each product fresh from the DB and computes the trusted total —
 // we NEVER trust a price sent from the client, since that could be
@@ -64,7 +87,7 @@ async function createOrder(userId, { items, shipping_address, payment_method, pa
     paymentStatus = "paid";
   }
 
-  return orderModel.create(userId, {
+  const order = await orderModel.create(userId, {
     items: resolvedItems,
     shipping_address,
     total_amount,
@@ -72,6 +95,12 @@ async function createOrder(userId, { items, shipping_address, payment_method, pa
     payment_status: paymentStatus,
     stripe_payment_intent_id: payment_method === "card" ? payment_intent_id : null,
   });
+
+  // Fire-and-forget: the customer gets a distinct "order received" email
+  // the moment they place an order (order.status starts out as "pending").
+  notifyOrderStatus(order, order.status);
+
+  return order;
 }
 
 async function getUserOrders(userId) {
@@ -99,9 +128,16 @@ async function updateOrderStatus(orderId, status) {
   if (!VALID_STATUSES.includes(status)) {
     throw new AppError(`Status must be one of: ${VALID_STATUSES.join(", ")}`, 400);
   }
-  const order = await orderModel.findById(orderId);
-  if (!order) throw new AppError("Order not found", 404);
-  return orderModel.updateStatus(orderId, status);
+  const existing = await orderModel.findById(orderId);
+  if (!existing) throw new AppError("Order not found", 404);
+
+  const updated = await orderModel.updateStatus(orderId, status);
+
+  // Fire-and-forget: a fresh, status-specific email every time the order
+  // moves to a new status (processing/shipped/delivered/cancelled etc).
+  notifyOrderStatus(updated, status);
+
+  return updated;
 }
 
 module.exports = { resolveOrderItems, createOrder, getUserOrders, getOrderById, getAllOrders, updateOrderStatus };

@@ -5,8 +5,8 @@ import { apiRequest } from "../utils/apiClient";
 
 const CONTACT_INFO = [
   { icon: FaPhoneAlt, title: "Call Us", line1: "Mon - Sat (9:00 AM - 9:00 PM)", line2: "+92 300 1234567" },
-  { icon: FaEnvelope, title: "Email Us", line1: "We reply within 24 hours", line2: "support@aushop.com" },
-  { icon: FaMapMarkerAlt, title: "Visit Us", line1: "Main Boulevard, Commercial Area", line2: "Karachi, Pakistan" },
+  { icon: FaEnvelope, title: "Email Us", line1: "We reply within 24 hours", line2: "ageer110243@gmail.com" },
+  { icon: FaMapMarkerAlt, title: "Visit Us", line1: "Main Boulevard, Commercial Area", line2: "Hala, Sindh, Pakistan" },
 ];
 
 export default function ContactPage() {

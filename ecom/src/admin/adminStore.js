@@ -125,6 +125,29 @@ export async function getAdminCustomers() {
   });
 }
 
+// ---------------- Users & Admins (real backend) ----------------
+// Powers the admin Users page — lists every account (admins + customers)
+// and lets an admin create a new admin or a new customer/user account
+// directly, or remove an account.
+
+export async function getAdminAccounts() {
+  const res = await apiRequest("/users", { auth: true });
+  return res.data;
+}
+
+export async function createAdminAccount({ name, email, password, role, phone }) {
+  const res = await apiRequest("/users", {
+    method: "POST",
+    auth: true,
+    body: { name, email, password, role, phone: phone || null },
+  });
+  return res.data;
+}
+
+export async function deleteAdminAccount(userId) {
+  await apiRequest(`/users/${userId}`, { method: "DELETE", auth: true });
+}
+
 // ---------------- Analytics (derived from real backend data) ----------------
 // Async because it pulls real users + orders from the backend, plus the
 // live product count passed in from productService.

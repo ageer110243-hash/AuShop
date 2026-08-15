@@ -167,7 +167,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-xs">
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt className="text-brand-500 text-sm mt-0.5 shrink-0" />
-                <span className="leading-relaxed">Main Boulevard, Commercial Area, Karachi, Pakistan</span>
+                <span className="leading-relaxed">Main Boulevard, Commercial Area, Hala, Sindh, Pakistan</span>
               </li>
               <li className="flex items-center gap-3">
                 <FaPhoneAlt className="text-brand-500 text-sm shrink-0" />
@@ -177,8 +177,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <FaEnvelope className="text-brand-500 text-sm shrink-0" />
-                <a href="mailto:support@aushop.com" className="hover:text-brand-500 transition-colors duration-200">
-                  support@aushop.com
+                <a href="mailto:ageer110243@gmail.com" className="hover:text-brand-500 transition-colors duration-200">
+                  ageer110243@gmail.com
                 </a>
               </li>
             </ul>

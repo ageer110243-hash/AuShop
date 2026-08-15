@@ -200,6 +200,39 @@ body {
   animation: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Hero: slow Ken-Burns zoom for background store images */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate(-1%, -1%);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 16s ease-in-out infinite;
+}
+
+/* Hero: fade+scale reveal for the background image tiles, staggered per tile */
+@keyframes hero-tile-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-tile {
+  animation: hero-tile-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Shared input style for the admin panel's forms */
 .admin-input {
   width: 100%;
