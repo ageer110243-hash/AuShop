@@ -10,8 +10,11 @@
 
 const mysql = require("mysql2/promise");
 require("dotenv").config();
-const useSsl = process.env.DB_SSL === "true";
 
+// Aiven (and most managed MySQL hosts) require an SSL connection. Set
+// DB_SSL=true in the environment (Vercel/production) to enable it — local
+// XAMPP/MySQL doesn't need this, so it's off by default.
+const useSsl = process.env.DB_SSL === "true";
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -23,6 +26,7 @@ const pool = mysql.createPool({
   connectionLimit: 10, // max simultaneous connections in the pool
   queueLimit: 0,
   dateStrings: true, // return DATE/DATETIME as plain strings, not JS Date objects
+  ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
 });
 
 // Quick helper to verify the DB is reachable — called once on server startup.
